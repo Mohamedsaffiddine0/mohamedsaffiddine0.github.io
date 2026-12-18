@@ -86,6 +86,52 @@ export default {
     },
   ],
 
+  // Download files. CAD files live outside the site until publication is cleared:
+  // copy Mohamed-Saffiddine-Portfolio-CAD\cad into this folder, then set cadPublic to true.
+  downloads: {
+    cadPublic: false,
+    parts: {
+    "CJB-000": "cad/CJB-000_Base-Sheet.SLDPRT",
+    "CJA-001": "cad/CJA-001_Upper-Lifting-Arm.SLDPRT",
+    "CJP-002": "cad/CJP-002_Long-Pivot-Pin.SLDPRT",
+    "CJA-002": "cad/CJA-002_Lower-Lifting-Arm.SLDPRT",
+    "CJP-001": "cad/CJP-001_Short-Pivot-Pin.SLDPRT",
+    "CJS-002": "cad/CJS-002_Screw-Nut.SLDPRT",
+    "CJS-003": "cad/CJS-003_Screw-Holder.SLDPRT",
+    "CJS-001": "cad/CJS-001_Power-Screw.SLDPRT",
+    "CJT-000": "cad/CJT-000_Torque-Handle.SLDPRT",
+    "CJS-004": "cad/CJS-004_Socket-Set-Screw.SLDPRT",
+    },
+    partsZip: "cad/CJF-001_SOLIDWORKS-Parts.zip",
+    step: "cad/CJF-001_Assembly.step",
+    sizes: {
+    "drawings/01_CJF-001_General-Assembly.pdf": 405854,
+    "drawings/02_CJB-000_Base-Sheet.pdf": 154157,
+    "drawings/03_CJA-001_Upper-Lifting-Arm.pdf": 324267,
+    "drawings/04_CJP-002_Long-Pivot-Pin.pdf": 123226,
+    "drawings/05_CJA-002_Lower-Lifting-Arm.pdf": 327105,
+    "drawings/06_CJP-001_Short-Pivot-Pin.pdf": 130269,
+    "drawings/07_CJS-002_Screw-Nut.pdf": 167593,
+    "drawings/08_CJS-003_Screw-Holder.pdf": 179106,
+    "drawings/09_CJS-001_Power-Screw.pdf": 212726,
+    "drawings/10_CJT-000_Torque-Handle.pdf": 169261,
+    "drawings/11_CJS-004_Socket-Set-Screw.pdf": 191734,
+    "drawings/CJF-001_Drawing-Package.pdf": 2375784,
+    "cad/CJA-001_Upper-Lifting-Arm.SLDPRT": 207141,
+    "cad/CJA-002_Lower-Lifting-Arm.SLDPRT": 213317,
+    "cad/CJB-000_Base-Sheet.SLDPRT": 223171,
+    "cad/CJF-001_Assembly.step": 10139924,
+    "cad/CJF-001_SOLIDWORKS-Parts.zip": 4380150,
+    "cad/CJP-001_Short-Pivot-Pin.SLDPRT": 94222,
+    "cad/CJP-002_Long-Pivot-Pin.SLDPRT": 120800,
+    "cad/CJS-001_Power-Screw.SLDPRT": 1864581,
+    "cad/CJS-002_Screw-Nut.SLDPRT": 930404,
+    "cad/CJS-003_Screw-Holder.SLDPRT": 132866,
+    "cad/CJS-004_Socket-Set-Screw.SLDPRT": 639279,
+    "cad/CJT-000_Torque-Handle.SLDPRT": 64341,
+    },
+  },
+
   drawings: {
     package: "drawings/CJF-001_Drawing-Package.pdf",
     sheets: [

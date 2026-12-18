@@ -67,7 +67,7 @@
   </div>
 
   <nav class="chapters" aria-label="Case study sections"><div class="wrap"><ol>
-    <li><a href="#overview">Overview</a></li><li><a href="#animation">Animation</a></li><li><a href="#model">3D assembly</a></li><li><a href="#principle">Principle</a></li><li><a href="#components">Components</a></li><li><a href="#method">Method</a></li><li><a href="#bom">BOM</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#limits">Limitations</a></li>
+    <li><a href="#overview">Overview</a></li><li><a href="#animation">Animation</a></li><li><a href="#model">3D assembly</a></li><li><a href="#principle">Principle</a></li><li><a href="#components">Components</a></li><li><a href="#method">Method</a></li><li><a href="#bom">BOM</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#limits">Limitations</a></li><li><a href="#downloads">Downloads</a></li>
   </ol></div></nav>
 
   <section class="sec" id="overview" aria-labelledby="h01"><div class="wrap">
@@ -136,7 +136,7 @@
   </div></section>
 
   <section class="sec" id="components" aria-labelledby="h05"><div class="wrap">
-    <div class="ch-head"><h2 id="h05"><span>05</span>Components</h2><p>Open a component to see its function, key dimensions, drawing and 3D model.</p></div>
+    <div class="ch-head"><h2 id="h05"><span>05</span>Components</h2><p>Select a component to inspect it in 3D, with its function, key dimensions and drawing.</p></div>
     <div class="comps" id="component-grid"></div>
   </div></section>
 
@@ -202,8 +202,12 @@
     </ul>
   </div></section>
 
-
-
+  <section class="sec" id="downloads" aria-labelledby="h11"><div class="wrap">
+    <div class="ch-head"><h2 id="h11"><span>11</span>Downloads</h2><p id="downloads-intro">The drawings as PDF, one file per sheet or all eleven sheets together.</p></div>
+    <table class="files"><caption class="vh">Downloadable project files with format and size</caption>
+      <thead><tr><th scope="col">File</th><th scope="col">Format</th><th scope="col">Size</th><th scope="col"><span class="vh">Link</span></th></tr></thead>
+      <tbody id="file-body"></tbody></table>
+  </div></section>
 </main>
 
 <footer class="foot"><div class="wrap">
@@ -212,7 +216,7 @@
 </div></footer>
 
 <dialog class="dlg-part" id="part-dialog" aria-labelledby="part-title">
-  <div class="stage"><img src="img/fallback.webp" width="1200" height="900" loading="lazy" alt=""><div class="zoomers"><button class="tool" data-zoom="0.8" aria-label="Zoom in">+</button><button class="tool" data-zoom="1.25" aria-label="Zoom out">&minus;</button></div></div>
+  <div class="stage"><img src="img/fallback.webp" width="1200" height="900" loading="lazy" alt=""><div class="zoomers"><button class="tool" data-zoom="0.8" aria-label="Zoom in">+</button><button class="tool" data-zoom="1.25" aria-label="Zoom out">&minus;</button></div><div class="part-tools" role="group" aria-label="Part view"><button class="tool" data-pv="iso">Isometric</button><button class="tool" data-pv="front">Front</button><button class="tool" data-pv="side">Side</button><button class="tool" data-pv="top">Top</button><button class="tool" data-pv-reset>Reset</button><button class="tool" data-pv-fs>Full screen</button></div></div>
   <div class="info"><div class="bar"><div><button class="tool" data-prev>Previous</button><button class="tool" data-next>Next</button></div><button class="tool" data-close>Close</button></div><div data-body></div></div>
 </dialog>
 
