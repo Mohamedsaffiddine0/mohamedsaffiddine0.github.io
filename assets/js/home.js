@@ -14,6 +14,7 @@ if (first) {
       <h3><a href="${url(first)}">${first.title}</a></h3>
       <p class="project-class">${first.classification}</p>
       <p class="project-sum">${first.summary}</p>
+      ${first.finding ? `<p class="project-finding"><b>Key finding</b>${first.finding} <a class="link" href="${url(first)}#challenge">Read more</a></p>` : ""}
       <dl class="spec">${first.metrics.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
       <div class="actions"><a class="btn btn-solid" href="${url(first)}">Read the case study</a><a class="link" href="${url(first)}#model">Open the 3D model</a></div>
     </div>

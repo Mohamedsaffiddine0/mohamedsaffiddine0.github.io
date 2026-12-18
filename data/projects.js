@@ -12,6 +12,8 @@ export const projects = [
     classification: "Mechanical design, CAD modeling and assembly",
     summary:
       "A scissor jack with a horizontal power screw and four lifting arms. I modeled the ten components in SOLIDWORKS, assembled them, and prepared an eleven-sheet drawing set.",
+    finding:
+      "An interference check showed both arm pairs overlapping where they meet at the plates. I traced the cause to the arm and plate geometry and outlined the fix.",
     image: {
       src: "projects/automotive-scissor-jack/img/exploded.webp",
       small: "projects/automotive-scissor-jack/img/exploded-900.webp",

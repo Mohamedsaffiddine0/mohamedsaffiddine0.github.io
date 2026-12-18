@@ -32,6 +32,7 @@
       <li><a href="../../#projects" aria-current="true">Projects</a></li>
       <li><a href="../../#about">About</a></li>
       <li><a href="../../#skills">Technical Skills</a></li>
+      <li><a href="../../#contact">Contact</a></li>
     </ul></nav>
   </div>
 </header>
@@ -66,7 +67,7 @@
   </div>
 
   <nav class="chapters" aria-label="Case study sections"><div class="wrap"><ol>
-    <li><a href="#overview">Overview</a></li><li><a href="#animation">Animation</a></li><li><a href="#model">3D assembly</a></li><li><a href="#principle">Principle</a></li><li><a href="#components">Components</a></li><li><a href="#method">Method</a></li><li><a href="#bom">BOM</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#limits">Limitations</a></li>
+    <li><a href="#overview">Overview</a></li><li><a href="#animation">Animation</a></li><li><a href="#model">3D assembly</a></li><li><a href="#principle">Principle</a></li><li><a href="#components">Components</a></li><li><a href="#method">Method</a></li><li><a href="#bom">BOM</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#limits">Limitations</a></li>
   </ol></div></nav>
 
   <section class="sec" id="overview" aria-labelledby="h01"><div class="wrap">
@@ -166,10 +167,34 @@
     <div class="ch-head"><h2 id="h08"><span>08</span>Engineering drawings</h2><p>Eleven sheets, shown as issued. <a class="link" href="drawings/CJF-001_Drawing-Package.pdf" download>Download the full package (PDF, 2.4 MB)</a></p></div>
     <ul class="sheets" id="sheet-grid"></ul>
   </div></section>
-  <section class="sec" id="limits" aria-labelledby="h09"><div class="wrap">
-    <div class="ch-head"><h2 id="h09"><span>09</span>Limitations and open items</h2><p>The design has not been analyzed or tested. These items are still open.</p></div>
+  <section class="sec" id="challenge" aria-labelledby="h09"><div class="wrap">
+    <div class="ch-head"><h2 id="h09"><span>09</span>Design challenge: arm interference</h2><p>The interference check showed that the two arms in each pair occupy the same space where they meet at a plate.</p></div>
+    <div class="split">
+      <div class="prose challenge">
+        <h3 class="sub">What I found</h3>
+        <p>At the reference position, the two upper arms overlap by about 3,382 mm&sup3; where they meet under the top plate. The two lower arms overlap by about 3,362 mm&sup3; at the base. Solid parts cannot share space, so the jack could not be built as modeled.</p>
+        <h3 class="sub">How I checked it</h3>
+        <p>I ran an interference check on the full assembly. It flagged 12 part pairs and reported the overlap volume of each. Comparing the arms with their drawings explained the two largest: both arms in each pair are the same part, and their ends meet between plate pins only 50 mm apart.</p>
+        <h3 class="sub">What I would change</h3>
+        <p>In the next revision I would give the meeting arm ends clearance, for example with meshing gear teeth, a common solution on scissor jacks. I would then repeat the check at the lowered, reference and raised positions.</p>
+      </div>
+      <div>
+        <dl class="readings">
+          <div><dt>Part pairs flagged</dt><dd>12</dd></div>
+          <div class="key"><dt>Upper arm overlap</dt><dd>3,382 mm&sup3;</dd></div>
+          <div class="key"><dt>Lower arm overlap</dt><dd>3,362 mm&sup3;</dd></div>
+          <div><dt>Lower arm and screw nut</dt><dd>33 mm&sup3;</dd></div>
+          <div><dt>Plate pin spacing</dt><dd>50.00 mm</dd></div>
+        </dl>
+        <p class="cap">Overlap volumes at the reference position, from the evaluated assembly revision.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec sec-grey" id="limits" aria-labelledby="h10"><div class="wrap">
+    <div class="ch-head"><h2 id="h10"><span>10</span>Limitations and open items</h2><p>The design has not been analyzed or tested. These items are still open.</p></div>
     <ul class="future">
-      <li><b>Component interference</b><span>12 part pairs are flagged at the reference position. On the evaluated revision, the largest overlaps are about 3,382 mm&sup3; between the upper arms, 3,362 mm&sup3; between the lower arms and 33 mm&sup3; between a lower arm and the screw nut.</span></li>
+      <li><b>Component interference</b><span>12 part pairs are flagged at the reference position. The arm overlaps are described above, and the smaller ones still need review.</span></li>
       <li><b>Power thread</b><span>The thread designation, depth and screw-to-nut fit are not settled. The callout is Tr 10.50 &times; 3, but the screw is modeled at 12 mm major diameter, and the nut sheet asks for 22 mm of thread depth in a 15 mm body.</span></li>
       <li><b>Drawing callouts</b><span>The H11 pivot bores need checking against the printed limits of 8.000 to 8.015 mm. Datum A on the screw holder sheet is not defined, and the upper arm steel grade differs from the source title block. The set screw and holder port thread fits also need confirming.</span></li>
       <li><b>Pins and screw support</b><span>Pin retention and the screw's axial and thrust support still need to be designed.</span></li>
@@ -185,7 +210,7 @@
 <footer class="foot"><div class="wrap">
   <div class="brand"><span>Mohamed Saffiddine<small>Mechanical Engineering Technology</small></span></div>
   <small>Original design: Parsa HM, <a href="https://github.com/Parsahm86/Car-Jack-SolidWorks" rel="noopener">Car-Jack-SolidWorks</a></small>
-  <nav aria-label="Footer"><ul><li><a href="../../">Home</a></li><li><a href="../../#projects">Projects</a></li><li><a href="../../#skills">Technical Skills</a></li></ul></nav>
+  <nav aria-label="Footer"><ul><li><a href="../../">Home</a></li><li><a href="../../#projects">Projects</a></li><li><a href="../../#skills">Technical Skills</a></li><li><a href="../../#contact">Contact</a></li></ul></nav>
 </div></footer>
 
 <dialog class="dlg-part" id="part-dialog" aria-labelledby="part-title">
