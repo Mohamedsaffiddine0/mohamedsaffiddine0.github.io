@@ -67,7 +67,7 @@
   </div>
 
   <nav class="chapters" aria-label="Case study sections"><div class="wrap"><ol>
-    <li><a href="#overview">Overview</a></li><li><a href="#animation">Animation</a></li><li><a href="#model">3D assembly</a></li><li><a href="#principle">Principle</a></li><li><a href="#components">Components</a></li><li><a href="#method">Method</a></li><li><a href="#bom">BOM</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#limits">Limitations</a></li><li><a href="#downloads">Downloads</a></li>
+    <li><a href="#overview">Overview</a></li><li><a href="#animation">Animation</a></li><li><a href="#model">3D assembly</a></li><li><a href="#principle">Principle</a></li><li><a href="#components">Components</a></li><li><a href="#method">Method</a></li><li><a href="#bom">BOM</a></li><li><a href="#drawings">Drawings</a></li><li><a href="#challenge">Challenge</a></li><li><a href="#applications">Applications</a></li><li><a href="#limits">Limitations</a></li><li><a href="#downloads">Downloads</a></li>
   </ol></div></nav>
 
   <section class="sec" id="overview" aria-labelledby="h01"><div class="wrap">
@@ -190,8 +190,60 @@
     </div>
   </div></section>
 
-  <section class="sec sec-grey" id="limits" aria-labelledby="h10"><div class="wrap">
-    <div class="ch-head"><h2 id="h10"><span>10</span>Limitations and open items</h2><p>The design has not been analyzed or tested. These items are still open.</p></div>
+  <section class="sec sec-grey" id="applications" aria-labelledby="h-apps"><div class="wrap">
+    <div class="ch-head"><h2 id="h-apps"><span>10</span>Applications &amp; Design Considerations</h2><p>Where scissor jacks are used, how they compare with hydraulic jacks, and what I would change in the next revision of this design.</p></div>
+
+    <div class="apps-block">
+      <h3 class="apps-h"><span class="mono">10.1</span>Practical applications</h3>
+      <div class="prose">
+        <p>Many passenger cars come with a scissor jack as part of the spare-wheel kit. It is meant for short, occasional lifts: raising one corner of the car to change a flat tire at the roadside, or lifting it briefly in an emergency.</p>
+        <p>Lowered, the jack is flat enough to fit in the spare-wheel well or a side compartment. It has no oil, so it can be stored in any position and left unused for years. Any vehicle on a jack should still be supported by stands before someone works underneath it.</p>
+      </div>
+    </div>
+
+    <div class="apps-block">
+      <h3 class="apps-h"><span class="mono">10.2</span>Comparison with traditional jacks</h3>
+      <div>
+        <div class="table-wrap"><table class="compare">
+          <caption class="vh">Scissor jack compared with hydraulic bottle and floor jacks</caption>
+          <thead><tr><th scope="col"><span class="vh">Criterion</span></th><th scope="col" class="hl">Scissor jack</th><th scope="col">Hydraulic bottle jack</th><th scope="col">Hydraulic floor jack</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Operating mechanism</th><td data-label="Scissor jack">A power screw draws two carriers together, and four pinned arms raise the top plate</td><td data-label="Bottle jack">A hand pump forces oil into a vertical cylinder, which extends a ram</td><td data-label="Floor jack">A hand pump drives a hydraulic cylinder that swings a long lifting arm upward</td></tr>
+            <tr><th scope="row">Portability</th><td data-label="Scissor jack">Light, and flat when lowered</td><td data-label="Bottle jack">Compact but heavy for its size</td><td data-label="Floor jack">Large and heavy; rolled on wheels</td></tr>
+            <tr><th scope="row">Storage</th><td data-label="Scissor jack">Fits in the spare-wheel well; any orientation</td><td data-label="Bottle jack">Stored upright to keep oil in the cylinder</td><td data-label="Floor jack">Needs floor space in a garage</td></tr>
+            <tr><th scope="row">Maintenance</th><td data-label="Scissor jack">Keep the thread clean and greased; check pins and thread for wear</td><td data-label="Bottle jack">Check oil level and seals; bleed trapped air</td><td data-label="Floor jack">Oil and seals as for a bottle jack, plus wheels and arm pivots</td></tr>
+            <tr><th scope="row">Typical applications</th><td data-label="Scissor jack">Roadside tire changes and emergency lifting</td><td data-label="Bottle jack">Trucks, SUVs and other high vehicles; workshop lifting</td><td data-label="Floor jack">Frequent lifting in garages, including low cars</td></tr>
+          </tbody>
+        </table></div>
+        <div class="prose apps-note">
+          <p>A screw-and-linkage jack has no fluid, seals or valves, so there is little that can leak or wear out in storage. It is also easy to inspect: every load path is a visible pin, arm or thread. With a suitable thread, the screw holds the load without a separate lock. I have not checked whether the modeled thread does.</p>
+          <p>The trade-off is speed and effort. Each handle turn lifts only a few millimetres, and the force on the screw is highest when the jack is nearly flat. On this model, the first ten turns from the lowered position add 26.1 mm of plate separation and the next ten add 22.1 mm.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="apps-block">
+      <h3 class="apps-h"><span class="mono">10.3</span>Potential design improvements</h3>
+      <div>
+        <div class="table-wrap"><table class="compare improve">
+          <caption class="vh">Current CJF-001 design compared with proposed changes</caption>
+          <thead><tr><th scope="col">Area</th><th scope="col">Current design</th><th scope="col" class="hl">Proposed change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Structural stability</th><td data-label="Current design">Formed 2 mm steel base sheet with pivot holes 50 mm apart. Base stability has not been evaluated.</td><td data-label="Proposed change">A wider base footprint and stiffening flanges, then a check of tipping stability and sheet stiffness under load</td></tr>
+            <tr><th scope="row">Synchronizing gear teeth</th><td data-label="Current design">Plain arm ends pinned to each plate. The two arms in each pair overlap where they meet.</td><td data-label="Proposed change">Meshing gear segments on the arm ends, so both sides move symmetrically and the overlap is removed</td></tr>
+            <tr><th scope="row">Screw friction</th><td data-label="Current design">The screw journal turns in a &Oslash;12.20 mm plain bore in the screw holder. No thrust face is defined.</td><td data-label="Proposed change">A thrust bearing or hardened thrust washer between the screw head and holder, to lower the torque needed at the handle</td></tr>
+            <tr><th scope="row">Pivot-pin retention</th><td data-label="Current design">The long pins have four 0.70 mm grooves and the short pins a 3.00 mm groove, but no retaining part is specified.</td><td data-label="Proposed change">Standard retaining rings sized to the existing grooves, added to the drawings and the BOM</td></tr>
+            <tr><th scope="row">Component clearances</th><td data-label="Current design">12 part pairs interfere at the reference position.</td><td data-label="Proposed change">Minimum clearances between arms, plates and the screw nut, checked at the lowered, reference and raised positions</td></tr>
+            <tr><th scope="row">Handle ergonomics</th><td data-label="Current design">&Oslash;9 mm rod with one 90&deg; bend, passed through the &Oslash;10 mm hole in the screw head</td><td data-label="Proposed change">A crank handle with a second bend or a rotating grip, so it can be turned continuously without regripping, with clearance to the ground checked</td></tr>
+          </tbody>
+        </table></div>
+        <p class="cap">The current design column describes the CJF-001 model and drawings. The proposed changes have not been modeled or tested.</p>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sec" id="limits" aria-labelledby="h10"><div class="wrap">
+    <div class="ch-head"><h2 id="h10"><span>11</span>Limitations and open items</h2><p>The design has not been analyzed or tested. These items are still open.</p></div>
     <ul class="future">
       <li><b>Component interference</b><span>12 part pairs are flagged at the reference position. The arm overlaps are described above, and the smaller ones still need review.</span></li>
       <li><b>Power thread</b><span>The thread designation, depth and screw-to-nut fit are not settled. The callout is Tr 10.50 &times; 3, but the screw is modeled at 12 mm major diameter, and the nut sheet asks for 22 mm of thread depth in a 15 mm body.</span></li>
@@ -202,8 +254,8 @@
     </ul>
   </div></section>
 
-  <section class="sec" id="downloads" aria-labelledby="h11"><div class="wrap">
-    <div class="ch-head"><h2 id="h11"><span>11</span>Downloads</h2><p id="downloads-intro">The drawings as PDF, one file per sheet or all eleven sheets together.</p></div>
+  <section class="sec sec-grey" id="downloads" aria-labelledby="h11"><div class="wrap">
+    <div class="ch-head"><h2 id="h11"><span>12</span>Downloads</h2><p id="downloads-intro">The drawings as PDF, one file per sheet or all eleven sheets together.</p></div>
     <table class="files"><caption class="vh">Downloadable project files with format and size</caption>
       <thead><tr><th scope="col">File</th><th scope="col">Format</th><th scope="col">Size</th><th scope="col"><span class="vh">Link</span></th></tr></thead>
       <tbody id="file-body"></tbody></table>
