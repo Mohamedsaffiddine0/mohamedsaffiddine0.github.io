@@ -1,0 +1,10 @@
+# Native CAD and exchange files stay out of the public repository
+*.SLDPRT
+*.SLDASM
+*.SLDDRW
+*.step
+*.stp
+*.STEP
+~$*
+Thumbs.db
+desktop.ini
