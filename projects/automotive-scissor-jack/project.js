@@ -89,7 +89,7 @@ export default {
   // Download files. CAD files live outside the site until publication is cleared:
   // copy Mohamed-Saffiddine-Portfolio-CAD\cad into this folder, then set cadPublic to true.
   downloads: {
-    cadPublic: false,
+    cadPublic: true,
     parts: {
     "CJB-000": "cad/CJB-000_Base-Sheet.SLDPRT",
     "CJA-001": "cad/CJA-001_Upper-Lifting-Arm.SLDPRT",

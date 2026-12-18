@@ -1,4 +1,5 @@
-# Native CAD and exchange files stay out of the public repository
+# Native CAD and exchange files stay out of the public repository,
+# except the published project downloads in projects/*/cad/
 *.SLDPRT
 *.SLDASM
 *.SLDDRW
@@ -8,3 +9,5 @@
 ~$*
 Thumbs.db
 desktop.ini
+!projects/*/cad/*.SLDPRT
+!projects/*/cad/*.step
