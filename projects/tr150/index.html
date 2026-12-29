@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 <a class="skip" href="#reserve">Skip to the results</a>
@@ -85,12 +85,36 @@
 
 <section class="sheet reserve" id="reserve">
   <div class="wrap">
+    <div class="plots">
+      <div class="head"><h2>Every simulation stays under its limit</h2>
+        <p class="lead">Blue is low stress, red is high. Purple arrows push on the part, green arrows hold it. The bending of the frame is exaggerated so it can be seen.</p></div>
+      <ul class="gallery" aria-label="Stress pictures" tabindex="0">
+        <li><a href="assets/img/fea-landing-800.webp" target="_blank" rel="noopener"><img src="assets/img/fea-landing-800.webp" width="800" height="571" loading="lazy" alt="Stress plot of the front triangle in the landing, blue to cyan"></a>
+          <h3>Frame, hard landing</h3><p>3.0&nbsp;kN pushes up at the rear wheel.</p>
+          <p class="used"><b>118&nbsp;MPa</b><span>limit 200</span></p><i class="bar" style="--u:59%" aria-hidden="true"></i></li>
+        <li><a href="assets/img/fea-front-800.webp" target="_blank" rel="noopener"><img src="assets/img/fea-front-800.webp" width="800" height="571" loading="lazy" alt="Stress plot of the front triangle in the front hit, mostly blue"></a>
+          <h3>Frame, front hit</h3><p>1.2&nbsp;kN pushes the front wheel back. The peak sits behind the shock mount.</p>
+          <p class="used"><b>118&nbsp;MPa</b><span>limit 200</span></p><i class="bar" style="--u:59%" aria-hidden="true"></i></li>
+        <li><a href="assets/img/fea-pedal-800.webp" target="_blank" rel="noopener"><img src="assets/img/fea-pedal-800.webp" width="800" height="571" loading="lazy" alt="Stress plot of the front triangle while pedaling, mostly blue"></a>
+          <h3>Frame, hard pedaling</h3><p>1.2&nbsp;kN presses on one pedal. The peak sits at a bottle mount.</p>
+          <p class="used"><b>108&nbsp;MPa</b><span>limit 200</span></p><i class="bar" style="--u:54%" aria-hidden="true"></i></li>
+        <li><a href="assets/img/fea-headtube-1190.webp" target="_blank" rel="noopener"><img src="assets/img/fea-headtube-1190.webp" width="1190" height="850" loading="lazy" alt="Stress plot of the lower head tube from below, with two green spots in the corner"></a>
+          <h3>Lower head tube, front hit</h3><p>A closer look at the front hit, from below.</p>
+          <p class="used"><b>93&nbsp;MPa</b><span>limit 200</span></p><i class="bar" style="--u:46%" aria-hidden="true"></i></li>
+        <li><a href="assets/img/fea-rocker2-1080.webp" target="_blank" rel="noopener"><img src="assets/img/fea-rocker2-1080.webp" width="1080" height="771" loading="lazy" alt="Stress plot of the rocker, blue to green, highest beside the seatstay pivot"></a>
+          <h3>Rocker, hard landing</h3><p>This picture, with a finer mesh, shows 167&nbsp;MPa.</p>
+          <p class="used"><b>172&nbsp;MPa</b><span>limit 275</span></p><i class="bar" style="--u:63%" aria-hidden="true"></i></li>
+        <li><a href="assets/img/fea-axle2-1400.webp" target="_blank" rel="noopener"><img src="assets/img/fea-axle2-1400.webp" width="1400" height="1000" loading="lazy" alt="Stress plot of the main pivot axle, highest near the drive side end"></a>
+          <h3>Main pivot axle, hard pedaling</h3><p>The bolt the rear end turns on.</p>
+          <p class="used"><b>148&nbsp;MPa</b><span>limit 710</span></p><i class="bar" style="--u:21%" aria-hidden="true"></i></li>
+      </ul>
+      <p class="how">Red means 200&nbsp;MPa, the limit, in the four frame pictures. The rocker and the axle have their own color scales, far below their limits. The aluminum inserts in the frame stay at 70&nbsp;MPa or less, limit 275. Choose a picture to see it larger.</p>
+    </div>
     <div class="score">
       <div class="head"><h2>Eight checks, before and after</h2>
         <p class="lead">Safety factor is limit divided by load. Hollow marks are the first design, solid marks the current one.</p>
-        <p class="lead">Choose a row for the evidence.</p></div>
-      <div><div class="rows" id="rows"></div>
-        <details class="four"><summary>Four more checks of the current frame</summary><div class="rows" id="rows2"></div></details></div>
+        <p class="lead">Choose a row for its load, limit and method.</p></div>
+      <div><div class="rows" id="rows"></div></div>
     </div>
     <div class="folds">
       <details class="fold"><summary><b>Five more faults the checks caught</b><span>Aluminum grade, head tube, shifter, brake hose, bearing seats</span></summary><ol id="faultList" class="more"></ol></details>
@@ -141,6 +165,6 @@
 <noscript><p style="padding:24px">The 3D model and the results list need JavaScript. The drawings and reports open without it.</p></noscript>
 <script src="js/kinematics.js?v=2"></script>
 <script src="js/bike3d.js?v=2"></script>
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=3"></script>
 </body>
 </html>

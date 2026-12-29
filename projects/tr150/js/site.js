@@ -7,20 +7,15 @@
   const kN = f => (Math.hypot(...f) / 1000), slim = () => innerWidth <= 820;
 
   /* ───────── results ───────── */
-  const im = (f, w, h, cap, alt) => ({ f, w, h, cap, alt });
   const checks = [
     { n: 'Main pivot bearing', was: .51, is: 1.04, lc: 'Pedaling, 10-tooth cog, upper bound', l: '3.47 kN', m: '3.61 kN', how: 'Calculated', t: 'The weakest point of the bike. Other sellers rate the same bearing size as low as 3.1 kN, which would put this at 0.89. The load assumes that this pivot takes all of the twist from the chain.' },
     { n: 'Rocker bearing, seatstay end', was: .67, is: 1.14, lc: 'Landing', l: '1.89 kN', m: '2.15 kN', how: 'Calculated', t: 'Same size as before, now a version filled completely with balls. Two spacers keep the bolt from locking it.' },
     { n: 'Rocker bearing, frame end', was: .39, is: 1.30, lc: 'Landing', l: '4.63 kN', m: '6.03 kN', how: 'Calculated', t: 'From 12 × 21 × 5 mm to 20 × 37 × 9 mm, on a steel sleeve.' },
     { n: 'Dropout pivot bearing', was: .47, is: 1.57, lc: 'Pedaling, 10-tooth cog, upper bound', l: '2.71 kN', m: '4.24 kN', how: 'Calculated', t: 'Now a double-row bearing, 10 × 22 × 10 mm.' },
-    { n: 'Rocker, 6061-T6', was: 2.4, is: 1.6, lc: 'Landing', l: '172 MPa', m: '275 MPa yield', how: 'Simulated', t: 'The one part that got worse. The larger hole behind the seatstay bearing raised its peak stress, and without that hole the pivot would lock. With the guaranteed minimum yield of 241 MPa the factor is 1.4.', i: [im('fea-rocker2-1080', 1080, 771, 'Current rocker in the landing', 'Stress plot of the rocker')] },
-    { n: 'Frame, landing', is: 1.7, lc: '3.0 kN at the rear wheel', l: '118 MPa', m: '200 MPa', how: 'Simulated', t: 'Highest stress anywhere in the carbon front triangle.', i: [im('fea-landing-800', 800, 571, 'Front triangle in the landing, scale to 200 MPa', 'Stress plot of the front triangle in the landing')] },
-    { n: 'Frame, front hit', is: 1.7, lc: '1.2 kN rearward at the front axle', l: '118 MPa', m: '200 MPa', how: 'Simulated', t: 'The peak sits where the seat tube meets the down tube, behind the shock mount.', i: [im('fea-front-800', 800, 571, 'Front triangle in the front hit, scale to 200 MPa', 'Stress plot of the front triangle in the front hit')] },
-    { n: 'Frame, pedaling', is: 1.85, lc: '1.2 kN on one pedal', l: '108 MPa', m: '200 MPa', how: 'Simulated', t: 'The peak sits at a bottle mount on the down tube.', i: [im('fea-pedal-800', 800, 571, 'Front triangle while pedaling, scale to 200 MPa', 'Stress plot of the front triangle while pedaling')] },
-    { n: 'Shock mount', was: .5, is: 2.1, lc: 'Landing', l: '94 MPa', m: '200 MPa', how: 'Simulated', t: 'First design on the left, current design on the right.', i: [im('fea-mount-before-1120', 1120, 700, '401 MPa', 'Stress plot of the first shock mount'), im('fea-mount-after-1120', 1120, 700, '94 MPa', 'Stress plot of the current shock mount')] },
-    { n: 'Lower head tube', was: .93, is: 2.1, lc: 'Front hit', l: '93 MPa', m: '200 MPa', how: 'Simulated', t: 'The first design had a sharp inside corner and no settled stress value. The hollow mark uses the highest of three results, 216 MPa.', i: [im('fea-headtube-1190', 1190, 850, 'Lower head tube after the change, seen from below', 'Stress plot of the lower head tube')] },
-    { n: 'Metal inserts in the frame', is: 3.9, lc: 'All three frame cases', l: '70 MPa or less', m: '275 MPa yield', how: 'Simulated', t: 'Aluminum 6061-T6, bonded into the carbon. The bond itself was not checked.' },
-    { n: 'Main pivot axle', was: .4, is: 4.8, lc: 'Pedaling, 10-tooth cog', l: '148 MPa', m: '710 MPa yield', how: 'Simulated', t: 'From soft annealed aluminum to 4340 steel. A stiffer axle also passes load to the second bearing beside it.', i: [im('fea-axle2-1400', 1400, 1000, 'Main pivot axle while pedaling', 'Stress plot of the main pivot axle')] }
+    { n: 'Rocker, 6061-T6', was: 2.4, is: 1.6, lc: 'Landing', l: '172 MPa', m: '275 MPa yield', how: 'Simulated', t: 'The one part that got worse. The larger hole behind the seatstay bearing raised its peak stress, and without that hole the pivot would lock. With the guaranteed minimum yield of 241 MPa the factor is 1.4.' },
+    { n: 'Shock mount', was: .5, is: 2.1, lc: 'Landing', l: '94 MPa', m: '200 MPa', how: 'Simulated', t: 'Both stress pictures are in the shock mount chapter above.' },
+    { n: 'Lower head tube', was: .93, is: 2.1, lc: 'Front hit', l: '93 MPa', m: '200 MPa', how: 'Simulated', t: 'The first design had a sharp inside corner and no settled stress value. The hollow mark uses the highest of three results, 216 MPa.' },
+    { n: 'Main pivot axle', was: .4, is: 4.8, lc: 'Pedaling, 10-tooth cog', l: '148 MPa', m: '710 MPa yield', how: 'Simulated', t: 'From soft annealed aluminum to 4340 steel. A stiffer axle also passes load to the second bearing beside it.' }
   ];
   const at = v => 100 * Math.log(v / .33) / Math.log(6 / .33), panel = html('div', 'panel'), btns = []; panel.id = 'panel';
   const f2 = v => v < 1.6 ? v.toFixed(2) : v === 1.85 ? '1.85' : v.toFixed(1);
@@ -36,11 +31,10 @@
   }
   function choose(b, c) {
     const open = b.getAttribute('aria-expanded') !== 'true'; btns.forEach(q => q.setAttribute('aria-expanded', open && q === b)); panel.remove(); panel.textContent = ''; if (!open) return;
-    if (c.i) { const f = html('figure', c.i.length > 1 ? 'pair' : ''); for (const q of c.i) { const w = html('div'), g = new Image(q.w, q.h); g.src = `${window.TR150_ROOT}assets/img/${q.f}.webp`; g.alt = q.alt; w.append(g, html('figcaption', '', q.cap)); f.append(w); } panel.append(f); }
     const w = html('div'), d = html('dl'); for (const [k, v] of [['Load case', c.lc], ['Load', c.l], ['Limit', c.m], ['Factor', c.was ? `${f2(c.is)}, was ${f2(c.was)}` : f2(c.is)], ['Method', c.how]]) d.append(html('dt', '', k), html('dd', '', v));
     w.append(d, html('p', '', c.t)); panel.append(w); b.after(panel);
   }
-  table($('#rows'), checks.filter(c => c.was)); table($('#rows2'), checks.filter(c => !c.was));
+  table($('#rows'), checks.filter(c => c.was));
 
   const faults = [
     ['The main pivot axle was made of the wrong aluminum', 'The material library’s “6061 Alloy” is the soft, annealed grade with 55 MPa of yield strength.', 'The axle is now 4340 steel, and 32 other aluminum parts were set to 6061-T6. The axle’s factor went from 0.4 to 4.8.'],
