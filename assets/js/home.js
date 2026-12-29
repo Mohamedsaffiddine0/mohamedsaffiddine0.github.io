@@ -1,5 +1,5 @@
 /* Fills each project section of the homepage (data-project="<slug>") from data/projects.js. */
-import { projects } from "../../data/projects.js";
+import { projects } from "../../data/projects.js?v=3";
 const url = (p) => `projects/${p.slug}/`, link = (p, k, d) => url(p) + (p.links?.[k] ?? d);
 const card = (p) => `
   <article class="project">
@@ -14,7 +14,7 @@ const card = (p) => `
       <p class="project-sum">${p.summary}</p>
       ${p.finding ? `<p class="project-finding"><b>Key finding</b>${p.finding} <a class="link" href="${link(p, "finding", "#challenge")}">Read more</a></p>` : ""}
       <dl class="spec">${p.metrics.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
-      <div class="actions"><a class="btn btn-solid" href="${url(p)}">Read the case study</a><a class="link" href="${link(p, "model", "#model")}">Open the 3D model</a></div>
+      <div class="actions"><a class="btn btn-solid" href="${url(p)}">Read the case study</a><a class="link" href="${link(p, "model", "#model")}">Open the 3D model</a>${p.links?.film ? `<a class="link" href="${url(p)}${p.links.film}">Watch the assembly</a>` : ""}</div>
     </div>
   </article>`;
 for (const host of document.querySelectorAll("[data-project]")) {
