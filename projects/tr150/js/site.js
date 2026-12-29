@@ -36,7 +36,7 @@
   }
   function choose(b, c) {
     const open = b.getAttribute('aria-expanded') !== 'true'; btns.forEach(q => q.setAttribute('aria-expanded', open && q === b)); panel.remove(); panel.textContent = ''; if (!open) return;
-    if (c.i) { const f = html('figure', c.i.length > 1 ? 'pair' : ''); for (const q of c.i) { const w = html('div'), g = new Image(q.w, q.h); g.src = `assets/img/${q.f}.webp`; g.alt = q.alt; w.append(g, html('figcaption', '', q.cap)); f.append(w); } panel.append(f); }
+    if (c.i) { const f = html('figure', c.i.length > 1 ? 'pair' : ''); for (const q of c.i) { const w = html('div'), g = new Image(q.w, q.h); g.src = `${window.TR150_ROOT}assets/img/${q.f}.webp`; g.alt = q.alt; w.append(g, html('figcaption', '', q.cap)); f.append(w); } panel.append(f); }
     const w = html('div'), d = html('dl'); for (const [k, v] of [['Load case', c.lc], ['Load', c.l], ['Limit', c.m], ['Factor', c.was ? `${f2(c.is)}, was ${f2(c.was)}` : f2(c.is)], ['Method', c.how]]) d.append(html('dt', '', k), html('dd', '', v));
     w.append(d, html('p', '', c.t)); panel.append(w); b.after(panel);
   }
@@ -83,7 +83,7 @@
 
   /* ───────── the bike ───────── */
   const canvas = $('#bike'), wait = $('#wait');
-  const flat = () => { document.body.classList.add('flat'); for (const [q, f, c] of [['.hero', 'hero', ''], ['#mount', 'mountFail', 'was'], ['#mount', 'mountFix', 'now'], ['#bearing', 'bearingFail', 'was'], ['#bearing', 'bearingFix', 'now']]) { const i = new Image(1200, 857); i.className = 'still ' + c; i.alt = ''; i.src = `assets/img/still-${f}.webp`; $(q).append(i); } };
+  const flat = () => { document.body.classList.add('flat'); for (const [q, f, c] of [['.hero', 'hero', ''], ['#mount', 'mountFail', 'was'], ['#mount', 'mountFix', 'now'], ['#bearing', 'bearingFail', 'was'], ['#bearing', 'bearingFix', 'now']]) { const i = new Image(1200, 857); i.className = 'still ' + c; i.alt = ''; i.src = `${window.TR150_ROOT}assets/img/still-${f}.webp`; $(q).append(i); } };
   if (/[?&]flat\b/.test(location.search)) return flat();        // ?flat shows the version with still pictures
   let b; try { b = await window.Bike3D(canvas, { onProgress: p => { $('#pct').textContent = Math.round(p * 100) + ' %'; } }); } catch (e) { console.warn('3D view not available:', e.message); return flat(); }
   const W = [.953, .953, .953], R = [.722, .043, .098], INK = [.07, .07, .078], ONE = [1, 1, 1], BLUE = [.078, .212, 1];

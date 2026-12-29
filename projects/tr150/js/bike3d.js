@@ -1,11 +1,12 @@
 /* TR150 in the browser: a small WebGL 2 renderer for the simplified CAD model.
    Every CAD part keeps its place, color and name. The suspension moves with kinematics.js. No libraries. */
+window.TR150_ROOT = new URL('../', document.currentScript.src).href;   // the files are found from any page
 window.Bike3D = async (canvas, { onProgress = () => {} } = {}) => {
   const gl = canvas.getContext('webgl2', { antialias: true, alpha: false, powerPreference: 'high-performance' });
   if (!gl) throw new Error('no WebGL 2');
 
   /* ── load ── */
-  const base = 'assets/model/', info = await (await fetch(base + 'bike.json')).json();
+  const base = window.TR150_ROOT + 'assets/model/', info = await (await fetch(base + 'bike.json')).json();
   async function bin() {
     const zip = typeof DecompressionStream === 'function', r = await fetch(base + (zip ? 'bike.bin.gz' : 'bike.bin'));
     if (!r.ok) throw new Error('model ' + r.status);
