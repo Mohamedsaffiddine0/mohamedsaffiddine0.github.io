@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What one hard landing does to a mountain bike | Mohamed Saffiddine</title>
+<meta name="description" content="TR150, an original 150 mm full-suspension mountain bike. Seven checks failed in the first design, and each one led to a redesign. See the two worst in a landing, and their fixes, on the 3D CAD model.">
+<meta name="theme-color" content="#f3f3f3">
+<meta property="og:type" content="website">
+<meta property="og:title" content="What one hard landing does to a mountain bike">
+<meta property="og:description" content="Engineering portfolio of Mohamed Saffiddine: the TR150, followed from the rear tire into the frame.">
+<meta property="og:url" content="https://mohamedsaffiddine0.github.io/projects/tr150/">
+<meta property="og:image" content="https://mohamedsaffiddine0.github.io/projects/tr150/assets/img/social.jpg">
+<link rel="canonical" href="https://mohamedsaffiddine0.github.io/projects/tr150/">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#reserve">Skip to the results</a>
+<canvas id="bike" aria-label="Turnable 3D model of the TR150 mountain bike" role="img"></canvas>
+<svg id="marks" aria-hidden="true"></svg>
+<div id="labels" aria-hidden="true"></div>
+<div id="tip" role="status"></div>
+
+<header class="top">
+  <p><strong>Mohamed Saffiddine</strong><span>Mechanical Engineering Technology</span></p>
+  <nav aria-label="Main"><a href="#reserve">Results</a><a href="#drawing">Drawings</a><a href="mailto:moncefsaffiddine5@gmail.com">Email</a></nav>
+</header>
+
+<main>
+<section class="beat hero" data-beat="hero" id="top">
+  <div class="say">
+    <h1>What one hard landing does to a mountain bike</h1>
+    <div class="intro">
+    <p class="lead">An original full-suspension bike with 150&nbsp;mm of travel, designed in SOLIDWORKS: 380 pieces, 27 drawing sheets. Seven checks failed in the first design, and each one led to a redesign. The two worst in a landing come next.</p>
+    <p class="act"><button id="drop" type="button">Drop the bike</button><button id="take" class="line" type="button" aria-pressed="false">Take it apart</button></p>
+    <p class="how" id="hint"><span class="chip" aria-hidden="true"></span>When the page turns red, a part is over its limit.</p>
+    </div>
+  </div>
+  <p class="wait" id="wait" role="status">Loading the CAD model <span id="pct"></span></p>
+</section>
+
+<section class="beat prob" data-beat="mount" id="mount">
+  <div class="say">
+    <p class="fig"><b data-from="401" data-to="94">401</b> <i>MPa</i> <span>limit 200</span></p>
+    <div class="flip" role="group" aria-label="Which shock mount to show"><button type="button" data-v="0" aria-pressed="true">First design</button><button type="button" data-v="1" aria-pressed="false">Current design</button></div>
+    <div class="swap">
+      <div class="was"><h2>The shock mount reached twice its limit</h2><p>The shock pushes 6.9&nbsp;kN into the carbon frame. A sharp notch concentrated it in one corner.</p></div>
+      <div class="now"><h2>Filling the notch cut the stress by three quarters</h2><p>A ramp, two gussets and a thicker wall now spread the same load.</p></div>
+    </div>
+    <figure><div class="swap"><img class="was" src="assets/img/fea-mount-before-1120.webp" width="1120" height="700" alt="Stress plot of the first shock mount, with a red spot in the notch where it meets the down tube"><img class="now" src="assets/img/fea-mount-after-1120.webp" width="1120" height="700" alt="Stress plot of the current shock mount. The filled corner stays blue and green"></div><figcaption>Simulated, same load and color scale. Red is 200&nbsp;MPa and above.</figcaption></figure>
+    <details><summary>How it was checked</summary><div class="more">
+      <p>Linear static study in SOLIDWORKS. A finer mesh moved the frame&rsquo;s peak stress by 2&nbsp;%.</p>
+      <p>The wall under the mount grew from about 2.5&nbsp;mm to at least 3.5&nbsp;mm. In this load case the whole frame also became 12&nbsp;% stiffer.</p>
+      <p>The 3D model shows the current mount, also while the page is red.</p></div></details>
+  </div>
+</section>
+
+<section class="beat prob" data-beat="bearing" id="bearing">
+  <div class="say">
+    <p class="fig"><b data-from="0.39" data-to="1.30">0.39</b> <span>safety factor, limit 1</span></p>
+    <div class="flip" role="group" aria-label="Which rocker bearing to show"><button type="button" data-v="0" aria-pressed="true">First design</button><button type="button" data-v="1" aria-pressed="false">Current design</button></div>
+    <div class="swap">
+      <div class="was"><h2>The rocker bearing was too small</h2><p>The landing puts 4.63&nbsp;kN on each side of this pivot. The bearing was rated for 1.82&nbsp;kN.</p></div>
+      <div class="now"><h2>One wider bearing carries the load</h2><p>It is rated for 6.03&nbsp;kN. The bolt now clamps a steel sleeve, so the rocker stays free to turn.</p></div>
+    </div>
+    <div class="rings"></div>
+    <details id="peek"><summary>Move the suspension and see the forces</summary><div class="more">
+      <div class="rig">
+        <label for="stroke">Shock compression <output id="strokeOut" for="stroke">60 mm</output></label>
+        <input id="stroke" type="range" min="0" max="60" step="0.5" value="60">
+        <dl><div><dt>Wheel travel</dt><dd id="travel">150 mm</dd></div><div><dt>Leverage ratio</dt><dd id="lever">2.31</dd></div><div><dt>Shock force</dt><dd id="shockForce">6.9 kN</dd></div></dl>
+        <svg id="curve" role="img" aria-label="Leverage ratio against wheel travel, falling from 2.8 to 2.3"></svg>
+      </div>
+      <p>Calculated from the CAD pivot points for 3.0&nbsp;kN at the rear wheel, about 2.7 times the weight of bike and rider. This load was chosen, not measured.</p></div></details>
+    <details><summary>What the fix cost</summary><div class="more">
+      <p>A larger hole, needed to keep the seatstay pivot free, raised the rocker&rsquo;s own peak stress from about 115 to 172&nbsp;MPa. Its safety factor fell from 2.4 to 1.6.</p>
+      <p>Two narrow bearings side by side were compared and rejected. When the rocker tilts by a few arc minutes, they stop sharing the load evenly.</p>
+      <p>The bearing loads are calculated. The 3D model shows the current rocker.</p></div></details>
+  </div>
+</section>
+
+<section class="sheet reserve" id="reserve">
+  <div class="wrap">
+    <div class="score">
+      <div class="head"><h2>Eight checks, before and after</h2>
+        <p class="lead">Safety factor is limit divided by load. Hollow marks are the first design, solid marks the current one.</p>
+        <p class="lead">Choose a row for the evidence.</p></div>
+      <div><div class="rows" id="rows"></div>
+        <details class="four"><summary>Four more checks of the current frame</summary><div class="rows" id="rows2"></div></details></div>
+    </div>
+    <div class="folds">
+      <details class="fold"><summary><b>Five more faults the checks caught</b><span>Aluminum grade, head tube, shifter, brake hose, bearing seats</span></summary><ol id="faultList" class="more"></ol></details>
+      <details class="fold"><summary><b>How far to trust these numbers</b><span>Static loads, simplified carbon, checked by mesh and by hand</span></summary><div class="trust more">
+      <div><h3>What was checked</h3><ul>
+        <li>Support reactions equal the applied loads in the frame and rocker studies.</li>
+        <li>Finer meshes moved the peak stress by 2&nbsp;% on the frame and 3&nbsp;% on the rocker. The frame comparison was made before the head tube change.</li>
+        <li>At its surface, the main pivot axle gave 130&nbsp;MPa by hand and 145&nbsp;MPa in the model.</li>
+        <li>The forces that reach the frame through the linkage add up to exactly the wheel load.</li></ul></div>
+      <div><h3>What these numbers leave out</h3><ul>
+        <li>The carbon is modeled as one uniform material, without plies or bond lines.</li>
+        <li>Its limit, 200&nbsp;MPa or 4,000 microstrain, is a cautious value without a confirmed source.</li>
+        <li>All loads are static. There is no fatigue calculation.</li>
+        <li>Each part was solved alone. There is no result for the whole bike.</li></ul></div></div></details>
+      <details class="fold"><summary><b>What is still open</b><span>Not built or tested. No carbon layup or fatigue check yet</span></summary><ul id="openList" class="more"></ul></details>
+    </div>
+  </div>
+</section>
+
+<section class="sheet drawing" id="drawing">
+  <div class="wrap">
+    <a class="paper" href="assets/pdf/TR150_Manufacturing_Drawings.pdf"><img src="assets/img/TR150-MF-101-1_Rocker_Seats-2600.webp" width="2600" height="1839" loading="lazy" alt="Drawing TR150-MF-101, sheet 1: suspension rocker with section views, bearing seats, datums and geometric tolerances"></a>
+    <div class="side">
+      <h2>The rocker, drawn for a machine shop</h2>
+      <ul class="files">
+        <li><a href="assets/pdf/TR150_Manufacturing_Drawings.pdf">Manufacturing drawings</a><span>4 sheets, 574 KB</span></li>
+        <li><a href="assets/pdf/TR150_Manufacturing_Report.pdf">Manufacturing report</a><span>6 pages, 270 KB</span></li>
+        <li><a href="assets/pdf/TR150_Drawing_Package.pdf">Full drawing package</a><span>23 sheets, 6.5 MB</span></li>
+      </ul>
+      <details><summary>Why these tolerances</summary><div class="more">
+        <p><b>&Oslash;37 P7.</b> Aluminum grows more than steel as it warms up, so the bearing seats are tighter than usual. They stay within 0.005&nbsp;mm of line to line at 40&nbsp;K above assembly temperature.</p>
+        <p><b>0.008&nbsp;mm cylindricity.</b> A thin bearing ring takes the shape of the hole it is pressed into.</p>
+        <p><b>One clamping.</b> Seats and shock bores are finished without moving the part, so their alignment does not depend on a second setup.</p></div></details>
+      <p class="how">For review, not released for manufacture.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Ask about any number on this page</h2>
+    <p><a class="mail" href="mailto:moncefsaffiddine5@gmail.com">moncefsaffiddine5@gmail.com</a></p>
+    <p>Mohamed Saffiddine, Mechanical Engineering Technology</p>
+  </div>
+</footer>
+
+<noscript><p style="padding:24px">The 3D model and the results list need JavaScript. The drawings and reports open without it.</p></noscript>
+<script src="js/kinematics.js"></script>
+<script src="js/bike3d.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
