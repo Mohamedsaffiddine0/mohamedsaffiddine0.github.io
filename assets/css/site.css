@@ -74,6 +74,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; text-align: l
 
 /* --- featured project --- */
 .project { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; }
+.project + .project { margin-top: clamp(64px, 7vw, 112px); }
 .project-visual { grid-column: 1 / span 7; display: block; margin-left: calc(-.5 * var(--gut)); overflow: hidden; }
 .project-visual img { width: 100%; transition: transform .9s var(--ease); }
 .project-visual:hover img { transform: scale(1.018); }
