@@ -1,7 +1,7 @@
 /*
  * Project index. The homepage is built from this list.
- * Add a project: create projects/<slug>/ and append an entry here.
- * Entries with an image are shown large, in this order; any others appear in a list beneath them.
+ * Add a project: create projects/<slug>/, append an entry here, and add a section with
+ * data-project="<slug>" to index.html. Each project has its own section.
  * links (optional): where "Read more" and "Open the 3D model" go on the project page.
  * All paths are relative to the site root.
  */

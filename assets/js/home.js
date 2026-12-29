@@ -1,6 +1,5 @@
-/* Builds the project section of the homepage from data/projects.js. */
+/* Fills each project section of the homepage (data-project="<slug>") from data/projects.js. */
 import { projects } from "../../data/projects.js";
-const host = document.querySelector("#project-list"), large = projects.filter((p) => p.image), rest = projects.filter((p) => !p.image);
 const url = (p) => `projects/${p.slug}/`, link = (p, k, d) => url(p) + (p.links?.[k] ?? d);
 const card = (p) => `
   <article class="project">
@@ -18,6 +17,7 @@ const card = (p) => `
       <div class="actions"><a class="btn btn-solid" href="${url(p)}">Read the case study</a><a class="link" href="${link(p, "model", "#model")}">Open the 3D model</a></div>
     </div>
   </article>`;
-if (projects.length) {
-  host.innerHTML = large.map(card).join("") + (rest.length ? `<div class="more-projects">${rest.map((p) => `<a href="${url(p)}"><span class="mono">${p.id}</span><span><b>${p.title}</b><br>${p.summary}</span><span class="link">View</span></a>`).join("")}</div>` : "");
+for (const host of document.querySelectorAll("[data-project]")) {
+  const p = projects.find((q) => q.slug === host.dataset.project);
+  if (p) host.innerHTML = card(p);
 }

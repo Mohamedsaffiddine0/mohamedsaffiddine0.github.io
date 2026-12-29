@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Saffiddine","jobTitle":"Mechanical Engineering Technology","url":"https://mohamedsaffiddine0.github.io/","email":"mailto:Moncefsaffiddine5@gmail.com","knowsAbout":["Mechanical design","SOLIDWORKS","Engineering drawings","Mechanical assembly"]}</script>
 </head>
 <body>
@@ -60,8 +60,15 @@
 
   <section class="sec sec-grey" id="projects" aria-labelledby="projects-h">
     <div class="wrap">
-      <div class="sec-head"><h2 id="projects-h">Projects</h2><p>A screw-driven scissor jack and a full-suspension mountain bike, each modeled part by part and documented with drawings.</p></div>
-      <div id="project-list"><noscript><p><a class="link" href="projects/automotive-scissor-jack/">Automotive Scissor Jack (CJF-001)</a>: 10 unique components, 22 installed instances, 11 drawing sheets.</p><p><a class="link" href="projects/tr150/">Full-Suspension Mountain Bike (TR150)</a>: 151 unique parts, 380 installed pieces, 27 drawing sheets.</p></noscript></div>
+      <div class="sec-head"><h2 id="projects-h">Project 1</h2><p>A screw-driven scissor jack, modeled part by part and documented in a full drawing set.</p></div>
+      <div data-project="automotive-scissor-jack"><noscript><p><a class="link" href="projects/automotive-scissor-jack/">Automotive Scissor Jack (CJF-001)</a>: 10 unique components, 22 installed instances, 11 drawing sheets.</p></noscript></div>
+    </div>
+  </section>
+
+  <section class="sec sec-grey" id="tr150" aria-labelledby="tr150-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="tr150-h">Project 2</h2><p>A full-suspension mountain bike, from the frame and suspension to the brakes and shifting, checked with load and stress calculations.</p></div>
+      <div data-project="tr150"><noscript><p><a class="link" href="projects/tr150/">Full-Suspension Mountain Bike (TR150)</a>: 151 unique parts, 380 installed pieces, 27 drawing sheets.</p></noscript></div>
     </div>
   </section>
 
@@ -129,6 +136,6 @@
   <p>Illustrative motion. The mechanism is not validated and component interference remains.</p>
 </dialog>
 <script type="module" src="assets/js/site.js"></script>
-<script type="module" src="assets/js/home.js"></script>
+<script type="module" src="assets/js/home.js?v=2"></script>
 </body>
 </html>
